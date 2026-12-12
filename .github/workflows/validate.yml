@@ -1,0 +1,61 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays: check the vendored skills against upstream
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Structure, licenses, hashes, links, generated files
+        run: node scripts/validate.mjs
+      - name: Installer round trip
+        run: |
+          node scripts/install.mjs --dir "$RUNNER_TEMP/skills" --plugin all
+          test "$(find "$RUNNER_TEMP/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l)" -eq 32
+          node scripts/install.mjs --dir "$RUNNER_TEMP/skills" --uninstall
+          test -z "$(ls -A "$RUNNER_TEMP/skills")"
+
+  visual-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Motion demo passes visual QA
+        run: >
+          node plugins/ux-css/skills/visual-qa/scripts/visual-qa.mjs
+          plugins/ux-css/skills/css-motion/assets/motion-demo.html
+          --widths 375,768,1440 --reduced-motion --strict --out "$RUNNER_TEMP/qa-report"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-report
+          path: ${{ runner.temp }}/qa-report
+
+  upstream:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Vendored skills still match upstream
+        run: node scripts/sync.mjs --check

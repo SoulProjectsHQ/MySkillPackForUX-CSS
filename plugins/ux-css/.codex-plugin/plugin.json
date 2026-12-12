@@ -1,0 +1,43 @@
+{
+  "name": "ux-css",
+  "version": "1.0.0",
+  "description": "Design direction, premium CSS motion, responsive visual QA with Playwright, and preview deploys. No MCP server needed.",
+  "author": {
+    "name": "SoulProjectsHQ",
+    "url": "https://github.com/SoulProjectsHQ"
+  },
+  "homepage": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+  "repository": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+  "license": "Apache-2.0 AND MIT",
+  "keywords": [
+    "ux",
+    "css",
+    "motion",
+    "frontend",
+    "design",
+    "playwright",
+    "visual-qa",
+    "responsive",
+    "accessibility"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "UX/CSS Core",
+    "shortDescription": "Design direction, premium CSS motion, responsive visual QA with Playwright, and…",
+    "longDescription": "Design direction, premium CSS motion, responsive visual QA with Playwright, and preview deploys. No MCP server needed.",
+    "developerName": "SoulProjectsHQ",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+    "defaultPrompt": [
+      "Use $ux-css-workflow to plan this landing page from brief to launch",
+      "Use $css-motion to add a pinned horizontal scroll section",
+      "Use $visual-qa to check localhost:3000 at every breakpoint"
+    ],
+    "brandColor": "#4F46E5"
+  }
+}

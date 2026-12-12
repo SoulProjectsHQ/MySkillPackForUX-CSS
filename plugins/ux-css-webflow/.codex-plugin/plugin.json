@@ -1,0 +1,47 @@
+{
+  "name": "ux-css-webflow",
+  "version": "1.0.0",
+  "description": "Build, style, animate, audit and publish Webflow sites through the Webflow MCP server, plus React code components and DevLink.",
+  "author": {
+    "name": "SoulProjectsHQ",
+    "url": "https://github.com/SoulProjectsHQ"
+  },
+  "homepage": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+  "repository": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+  "license": "MIT",
+  "keywords": [
+    "webflow",
+    "webflow-mcp",
+    "ix3",
+    "gsap",
+    "interactions",
+    "flowkit",
+    "figma-to-webflow",
+    "code-components",
+    "accessibility",
+    "publish"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "UX/CSS Webflow",
+    "shortDescription": "Build, style, animate, audit and publish Webflow sites through the Webflow MCP…",
+    "longDescription": "Build, style, animate, audit and publish Webflow sites through the Webflow MCP server, plus React code components and DevLink.",
+    "developerName": "SoulProjectsHQ",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+    "privacyPolicyURL": "https://webflow.com/legal/privacy",
+    "termsOfServiceURL": "https://webflow.com/legal/terms",
+    "defaultPrompt": [
+      "Build this Figma frame in my Webflow site",
+      "Add a scroll interaction to the hero in Webflow",
+      "Audit accessibility on my Webflow homepage"
+    ],
+    "brandColor": "#4F46E5"
+  }
+}

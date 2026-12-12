@@ -1,0 +1,25 @@
+{
+  "name": "ux-css-webflow",
+  "version": "1.0.0",
+  "description": "Build, style, animate, audit and publish Webflow sites through the Webflow MCP server, plus React code components and DevLink.",
+  "author": {
+    "name": "SoulProjectsHQ",
+    "url": "https://github.com/SoulProjectsHQ"
+  },
+  "homepage": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+  "repository": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+  "license": "MIT",
+  "keywords": [
+    "webflow",
+    "webflow-mcp",
+    "ix3",
+    "gsap",
+    "interactions",
+    "flowkit",
+    "figma-to-webflow",
+    "code-components",
+    "accessibility",
+    "publish"
+  ],
+  "privacyPolicyUrl": "https://webflow.com/legal/privacy"
+}

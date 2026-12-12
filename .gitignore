@@ -1,0 +1,12 @@
+# Upstream checkouts and staging used by scripts/sync.mjs
+.cache/
+
+# Output from the visual-qa skill and Playwright runs
+qa-report/
+.playwright-cli/
+test-results/
+playwright-report/
+
+node_modules/
+.DS_Store
+Thumbs.db

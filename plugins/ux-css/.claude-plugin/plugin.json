@@ -1,0 +1,23 @@
+{
+  "name": "ux-css",
+  "version": "1.0.0",
+  "description": "Design direction, premium CSS motion, responsive visual QA with Playwright, and preview deploys. No MCP server needed.",
+  "author": {
+    "name": "SoulProjectsHQ",
+    "url": "https://github.com/SoulProjectsHQ"
+  },
+  "homepage": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+  "repository": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+  "license": "Apache-2.0 AND MIT",
+  "keywords": [
+    "ux",
+    "css",
+    "motion",
+    "frontend",
+    "design",
+    "playwright",
+    "visual-qa",
+    "responsive",
+    "accessibility"
+  ]
+}

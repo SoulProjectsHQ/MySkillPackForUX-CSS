@@ -1,0 +1,83 @@
+{
+  "name": "ux-css-skillpack",
+  "owner": {
+    "name": "SoulProjectsHQ",
+    "url": "https://github.com/SoulProjectsHQ"
+  },
+  "metadata": {
+    "description": "Curated agent skills for UX and CSS work: design direction, premium CSS motion, Figma handoff, Webflow builds, Playwright visual QA and preview deploys.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ux-css",
+      "source": "./plugins/ux-css",
+      "description": "Design direction, premium CSS motion, responsive visual QA with Playwright, and preview deploys. No MCP server needed.",
+      "version": "1.0.0",
+      "author": {
+        "name": "SoulProjectsHQ",
+        "url": "https://github.com/SoulProjectsHQ"
+      },
+      "category": "design",
+      "keywords": [
+        "ux",
+        "css",
+        "motion",
+        "frontend",
+        "design",
+        "playwright",
+        "visual-qa",
+        "responsive",
+        "accessibility"
+      ]
+    },
+    {
+      "name": "ux-css-webflow",
+      "source": "./plugins/ux-css-webflow",
+      "description": "Build, style, animate, audit and publish Webflow sites through the Webflow MCP server, plus React code components and DevLink.",
+      "version": "1.0.0",
+      "author": {
+        "name": "SoulProjectsHQ",
+        "url": "https://github.com/SoulProjectsHQ"
+      },
+      "category": "design",
+      "keywords": [
+        "webflow",
+        "webflow-mcp",
+        "ix3",
+        "gsap",
+        "interactions",
+        "flowkit",
+        "figma-to-webflow",
+        "code-components",
+        "accessibility",
+        "publish"
+      ]
+    },
+    {
+      "name": "figma",
+      "source": {
+        "source": "github",
+        "repo": "figma/mcp-server-guide"
+      },
+      "description": "Figma's official plugin, installed straight from figma/mcp-server-guide: the Figma MCP server plus Figma's skills for design-to-code, motion, Code Connect and writing to the canvas.",
+      "category": "design",
+      "homepage": "https://github.com/figma/mcp-server-guide"
+    },
+    {
+      "name": "figma-video-mapper",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/figma/mcp-server-guide.git",
+        "path": "workflow-skills"
+      },
+      "description": "Figma's video-interaction-mapper workflow skill, installed straight from figma/mcp-server-guide: turns a screen recording into an annotated Figma storyboard of interaction states. Needs the figma plugin, ffmpeg and Python with Pillow.",
+      "category": "design",
+      "homepage": "https://github.com/figma/mcp-server-guide",
+      "strict": false,
+      "skills": [
+        "./video-interaction-mapper"
+      ]
+    }
+  ]
+}

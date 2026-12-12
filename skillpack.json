@@ -1,0 +1,347 @@
+{
+  "name": "ux-css-skillpack",
+  "displayName": "UX/CSS Skill Pack",
+  "version": "1.0.0",
+  "description": "Curated agent skills for UX and CSS work: design direction, premium CSS motion, Figma handoff, Webflow builds, Playwright visual QA and preview deploys.",
+  "owner": {
+    "name": "SoulProjectsHQ",
+    "url": "https://github.com/SoulProjectsHQ"
+  },
+  "repository": "https://github.com/SoulProjectsHQ/MySkillPackForUX-CSS",
+  "license": "MIT",
+  "sources": {
+    "anthropic": {
+      "repo": "anthropics/skills",
+      "ref": "main"
+    },
+    "openai": {
+      "repo": "openai/skills",
+      "ref": "main",
+      "note": "Upstream marks this repository as deprecated in favour of openai/plugins. The two skills taken from it are still maintained there."
+    },
+    "playwright": {
+      "repo": "microsoft/playwright",
+      "ref": "main",
+      "licenseFiles": {
+        "LICENSE": "LICENSE.txt",
+        "NOTICE": "NOTICE.txt"
+      }
+    },
+    "webflow": {
+      "repo": "webflow/webflow-skills",
+      "ref": "main",
+      "licenseFiles": {
+        "LICENSE": "LICENSE.txt"
+      }
+    },
+    "figma": {
+      "repo": "figma/mcp-server-guide",
+      "ref": "main",
+      "vendor": false,
+      "terms": "https://www.figma.com/legal/developer-terms/",
+      "note": "Figma's skills are governed by the Figma Developer Terms, not an open source license. They are never copied into this repo. Install them from Figma's own repo (plugin entry or scripts/install.mjs --with-figma)."
+    }
+  },
+  "plugins": [
+    {
+      "name": "ux-css",
+      "displayName": "UX/CSS Core",
+      "description": "Design direction, premium CSS motion, responsive visual QA with Playwright, and preview deploys. No MCP server needed.",
+      "category": "design",
+      "keywords": [
+        "ux",
+        "css",
+        "motion",
+        "frontend",
+        "design",
+        "playwright",
+        "visual-qa",
+        "responsive",
+        "accessibility"
+      ],
+      "skills": [
+        {
+          "name": "ux-css-workflow",
+          "local": true
+        },
+        {
+          "name": "css-motion",
+          "local": true
+        },
+        {
+          "name": "visual-qa",
+          "local": true
+        },
+        {
+          "name": "frontend-design",
+          "source": "anthropic",
+          "path": "skills/frontend-design"
+        },
+        {
+          "name": "web-artifacts-builder",
+          "source": "anthropic",
+          "path": "skills/web-artifacts-builder"
+        },
+        {
+          "name": "webapp-testing",
+          "source": "anthropic",
+          "path": "skills/webapp-testing"
+        },
+        {
+          "name": "playwright-cli",
+          "source": "playwright",
+          "path": "packages/playwright-core/src/tools/skills/playwright-cli"
+        },
+        {
+          "name": "playwright-trace",
+          "source": "playwright",
+          "path": "packages/playwright-core/src/tools/skills/playwright-trace"
+        },
+        {
+          "name": "playwright-component-testing",
+          "source": "playwright",
+          "path": "packages/playwright-core/src/tools/skills/playwright-component-testing"
+        },
+        {
+          "name": "netlify-deploy",
+          "source": "openai",
+          "path": "skills/.curated/netlify-deploy"
+        },
+        {
+          "name": "vercel-deploy",
+          "source": "openai",
+          "path": "skills/.curated/vercel-deploy"
+        }
+      ]
+    },
+    {
+      "name": "ux-css-webflow",
+      "displayName": "UX/CSS Webflow",
+      "description": "Build, style, animate, audit and publish Webflow sites through the Webflow MCP server, plus React code components and DevLink.",
+      "category": "design",
+      "keywords": [
+        "webflow",
+        "webflow-mcp",
+        "ix3",
+        "gsap",
+        "interactions",
+        "flowkit",
+        "figma-to-webflow",
+        "code-components",
+        "accessibility",
+        "publish"
+      ],
+      "mcpServers": {
+        "webflow": {
+          "type": "http",
+          "url": "https://mcp.webflow.com/mcp"
+        }
+      },
+      "privacyPolicyUrl": "https://webflow.com/legal/privacy",
+      "termsOfServiceUrl": "https://webflow.com/legal/terms",
+      "skills": [
+        {
+          "name": "figma-to-webflow",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/figma-to-webflow"
+        },
+        {
+          "name": "designer-tools",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/designer-tools"
+        },
+        {
+          "name": "flowkit-naming",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/flowkit-naming"
+        },
+        {
+          "name": "interactions",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/interactions"
+        },
+        {
+          "name": "custom-code-management",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/custom-code-management"
+        },
+        {
+          "name": "accessibility-audit",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/accessibility-audit"
+        },
+        {
+          "name": "site-audit",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/site-audit"
+        },
+        {
+          "name": "asset-audit",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/asset-audit"
+        },
+        {
+          "name": "link-checker",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/link-checker"
+        },
+        {
+          "name": "review-comments",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/review-comments"
+        },
+        {
+          "name": "safe-publish",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/safe-publish"
+        },
+        {
+          "name": "local-dev-setup",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/local-dev-setup"
+        },
+        {
+          "name": "component-scaffold",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/component-scaffold"
+        },
+        {
+          "name": "convert-component",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/convert-component"
+        },
+        {
+          "name": "component-audit",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/component-audit"
+        },
+        {
+          "name": "pre-deploy-check",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/pre-deploy-check"
+        },
+        {
+          "name": "deploy-guide",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/deploy-guide"
+        },
+        {
+          "name": "troubleshoot-deploy",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/troubleshoot-deploy"
+        },
+        {
+          "name": "code-component-command",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/code-component-command"
+        },
+        {
+          "name": "devlink-command",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/devlink-command"
+        },
+        {
+          "name": "webflow-cli-troubleshooter",
+          "source": "webflow",
+          "path": "plugins/webflow-skills/skills/webflow-cli-troubleshooter"
+        }
+      ]
+    }
+  ],
+  "external": [
+    {
+      "name": "figma",
+      "displayName": "Figma (official)",
+      "description": "Figma's official plugin, installed straight from figma/mcp-server-guide: the Figma MCP server plus Figma's skills for design-to-code, motion, Code Connect and writing to the canvas.",
+      "category": "design",
+      "source": "figma",
+      "claudeSource": {
+        "source": "github",
+        "repo": "figma/mcp-server-guide"
+      },
+      "skills": [
+        "skills/figma-use",
+        "skills/figma-design-to-code",
+        "skills/figma-implement-motion",
+        "skills/figma-use-motion",
+        "skills/figma-generate-design",
+        "skills/figma-generate-library",
+        "skills/figma-code-connect",
+        "skills/figma-code-workflows",
+        "skills/figma-create-new-file",
+        "skills/figma-add-prototyping",
+        "skills/figma-3d-transforms"
+      ]
+    },
+    {
+      "name": "figma-video-mapper",
+      "displayName": "Figma video interaction mapper",
+      "description": "Figma's video-interaction-mapper workflow skill, installed straight from figma/mcp-server-guide: turns a screen recording into an annotated Figma storyboard of interaction states. Needs the figma plugin, ffmpeg and Python with Pillow.",
+      "category": "design",
+      "source": "figma",
+      "claudeSource": {
+        "source": "git-subdir",
+        "url": "https://github.com/figma/mcp-server-guide.git",
+        "path": "workflow-skills"
+      },
+      "claudeSkills": [
+        "./video-interaction-mapper"
+      ],
+      "skills": [
+        "workflow-skills/video-interaction-mapper"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "openai",
+      "skill": "playwright",
+      "reason": "Wrapper around the same playwright-cli; the original from microsoft/playwright is included instead."
+    },
+    {
+      "source": "openai",
+      "skill": "playwright-interactive",
+      "reason": "Needs Codex's js_repl tool, so it does not work in Claude Code."
+    },
+    {
+      "source": "openai",
+      "skill": "figma, figma-use, figma-implement-design and other figma-*",
+      "reason": "Older copies of Figma's skills under the Figma Developer Terms. Use the figma plugin entry instead."
+    },
+    {
+      "source": "openai",
+      "skill": "imagegen, screenshot",
+      "reason": "imagegen depends on Codex's built-in image tool; screenshot is OS-level capture. Playwright covers web screenshots."
+    },
+    {
+      "source": "openai",
+      "skill": "cloudflare-deploy, render-deploy",
+      "reason": "App and platform hosting, not preview links for UI work."
+    },
+    {
+      "source": "anthropic",
+      "skill": "theme-factory, canvas-design, algorithmic-art, brand-guidelines",
+      "reason": "Preset themes, posters and generative art. Out of scope for UI and CSS work, and theme presets fight frontend-design's no-template rule."
+    },
+    {
+      "source": "anthropic",
+      "skill": "skill-creator",
+      "reason": "Generic. Ships with Claude.ai and Codex already; use it to extend this pack."
+    },
+    {
+      "source": "playwright",
+      "skill": ".claude/skills/*",
+      "reason": "Internal skills for developing Playwright itself."
+    },
+    {
+      "source": "webflow",
+      "skill": "CMS skills (bulk-cms-update, cms-collection-setup, cms-best-practices, compress-cms-image)",
+      "reason": "Content operations, not UX or CSS. Install the official webflow-skills plugin if you need them."
+    },
+    {
+      "source": "webflow",
+      "skill": "cloud-apps, webflow-cloud-command, designer-extension-command, waf-rules, site-activity, wfu-*",
+      "reason": "App hosting, Designer extension tooling, Enterprise-only and onboarding skills."
+    }
+  ]
+}

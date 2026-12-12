@@ -1,0 +1,32 @@
+{
+  "name": "ux-css-skillpack",
+  "interface": {
+    "displayName": "UX/CSS Skill Pack"
+  },
+  "plugins": [
+    {
+      "name": "ux-css",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ux-css"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "ux-css-webflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ux-css-webflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

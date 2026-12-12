@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS motion patterns: working demo</title>
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<style>
+/* Working reference for the css-motion skill. Every pattern here is progressive:
+   no support or prefers-reduced-motion = the finished, readable state. */
+:root {
+  --ink: #15161a;
+  --paper: #f4f5f7;
+  --muted: #5b5f6a;
+  --accent: #2448ff;
+  --card: #ffffff;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; font: 17px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+h1, h2, h3 { margin: 0; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+p { max-width: 60ch; }
+a { color: inherit; }
+section { padding: clamp(4rem, 10vw, 8rem) var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.btn { font: inherit; font-weight: 600; padding: .8rem 1.3rem; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.btn:focus-visible, .cta:focus-visible, .hscroll a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+/* 1. Scroll progress: scroll() timeline on the root scroller. */
+.progress { position: fixed; inset: 0 0 auto; height: 3px; background: var(--accent); transform-origin: 0 50%; scale: 0 1; z-index: 20; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: grow-x linear both; animation-timeline: scroll(root block); }
+}
+@keyframes grow-x { to { scale: 1 1; } }
+
+/* 2. Hero: one orchestrated page-load moment. Words rise out of a line mask. */
+.hero { min-height: 100svh; display: grid; align-content: end; gap: 2rem; }
+.hero h1 { font-size: clamp(3rem, 11vw, 9rem); max-width: 11ch; }
+.js [data-split]:not(.is-split) { visibility: hidden; }
+.word { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.word__inner { display: inline-block; }
+.lede { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--muted); margin: 0; }
+.cta { display: inline-flex; width: max-content; padding: 1.1rem 1.8rem; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; transition: translate .4s var(--ease-out), background-color .2s; }
+.cta:hover { background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .word__inner { animation: rise .9s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+  .hero .lede, .hero .cta { animation: settle .8s var(--ease-out) both; animation-delay: .65s; }
+}
+@keyframes rise { from { translate: 0 110%; } }
+/* transform, not translate: the magnetic effect owns the translate property on .cta */
+@keyframes settle { from { opacity: 0; transform: translateY(1rem); } }
+
+/* 3. Custom cursor: an accent ring on top of the native cursor, fine pointers only. */
+.cursor { position: fixed; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1.5px solid #fff; border-radius: 50%; mix-blend-mode: difference; pointer-events: none; z-index: 30; translate: var(--x, -100px) var(--y, -100px); scale: var(--s, 1); opacity: 0; transition: scale .25s var(--ease-out), opacity .2s; display: none; }
+@media (hover: hover) and (pointer: fine) { .cursor { display: block; } }
+.cursor.is-active { opacity: 1; }
+
+/* 4. Marquee: duplicated track, pausable (WCAG 2.2.2), stopped for reduced motion. */
+.marquee { padding-block: 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; justify-items: start; border-block: 1px solid rgb(0 0 0 / .1); }
+/* minmax(0, 1fr) above: without it the max-content track widens the grid column and the page overflows, clip or not. */
+.marquee__viewport { width: 100%; overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { display: flex; gap: 3rem; width: max-content; margin: 0; padding: 0; list-style: none; font-size: clamp(1.5rem, 4vw, 3rem); font-weight: 600; animation: marquee 30s linear infinite; }
+.marquee__track li { white-space: nowrap; }
+.marquee:hover .marquee__track, .marquee:focus-within .marquee__track, .marquee[data-paused] .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { translate: calc(-50% - 1.5rem) 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; width: auto; flex-wrap: wrap; row-gap: .5rem; }
+  .marquee__track [aria-hidden="true"], .marquee__toggle { display: none; }
+}
+
+/* 5. Pinned horizontal section: sticky stage + named view timeline driving the track.
+   The section height sets how much vertical scroll the horizontal travel takes. */
+.hscroll { padding: 0; height: calc(var(--panels) * 100svh); view-timeline: --hscroll block; }
+.hscroll__sticky { position: sticky; top: 0; height: 100svh; overflow: clip; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding-top: clamp(3rem, 8vh, 5rem); }
+.hscroll__title { padding-inline: var(--gutter); }
+.hscroll__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; }
+.hscroll__panel { width: 100cqi; padding: 2rem var(--gutter); display: grid; align-items: center; }
+.hscroll__panel article { height: min(60vh, 32rem); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); display: grid; align-content: end; gap: .75rem; color: #fff; background: var(--bg); }
+.hscroll__panel h3 { font-size: clamp(1.75rem, 4vw, 3rem); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hscroll__track { animation: hscroll linear both; animation-timeline: --hscroll; animation-range: contain 0% contain 100%; }
+  }
+}
+@keyframes hscroll { to { translate: calc(-100% + 100cqi) 0; } }
+@media (prefers-reduced-motion: reduce) {
+  /* No pinning: a native swipe row the user scrolls themselves. */
+  .hscroll { height: auto; padding-block: 4rem; }
+  .hscroll__sticky { position: static; height: auto; overflow: visible; padding-top: 0; }
+  .hscroll__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+  .hscroll__panel { flex: 0 0 85cqi; scroll-snap-align: start; }
+}
+
+/* 6. Parallax media and one revealed card row. The timeline sits on the frame so the moving image never feeds back into its own progress. */
+.media { position: relative; margin: 0 0 4rem; overflow: clip; border-radius: 1.5rem; aspect-ratio: 16 / 9; view-timeline: --media block; }
+.media__img { position: absolute; inset: -10% 0; background: radial-gradient(circle at 30% 40%, #8ea2ff 0 18%, transparent 19%), radial-gradient(circle at 70% 65%, #ffb36b 0 14%, transparent 15%), linear-gradient(135deg, #1d2bd6, #0c0f3a); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.card { background: var(--card); border-radius: 1.25rem; padding: 1.5rem; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .media__img { animation: drift linear both; animation-timeline: --media; animation-range: cover; }
+    .card { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes drift { from { translate: 0 -8%; } to { translate: 0 8%; } }
+@keyframes arrive { from { opacity: 0; translate: 0 2.5rem; } }
+
+/* 7. Popover entry and exit with @starting-style and discrete transitions. */
+.pop { border: 0; border-radius: 1rem; padding: 1.5rem; max-width: min(28rem, 90vw); box-shadow: 0 30px 80px -30px rgb(0 0 0 / .45); opacity: 0; translate: 0 .75rem; transition: opacity .25s var(--ease-out), translate .25s var(--ease-out), overlay .25s allow-discrete, display .25s allow-discrete; }
+.pop:popover-open { opacity: 1; translate: 0 0; }
+@starting-style { .pop:popover-open { opacity: 0; translate: 0 .75rem; } }
+.pop::backdrop { background: rgb(0 0 0 / 0); transition: background-color .25s, overlay .25s allow-discrete, display .25s allow-discrete; }
+.pop:popover-open::backdrop { background: rgb(0 0 0 / .3); }
+@starting-style { .pop:popover-open::backdrop { background: rgb(0 0 0 / 0); } }
+@media (prefers-reduced-motion: reduce) { .pop, .pop:popover-open { translate: none; } }
+
+/* 8. View transition between two layouts of the same items. */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.tiles[data-layout="list"] { grid-template-columns: 1fr; }
+.tiles li { view-transition-name: var(--vt); background: var(--card); border-radius: 1rem; padding: 1.25rem; font-weight: 600; }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: var(--ease-in-out); }
+.row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 2rem; }
+footer { padding: 4rem var(--gutter); color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" data-split>Motion that answers the scroll</h1>
+    <p class="lede">Every effect here is progressive. Without browser support, or with reduced motion on, you get a finished, readable page.</p>
+    <a class="cta" href="#work" data-magnetic>See the work</a>
+  </section>
+
+  <section class="marquee" aria-label="Clients">
+    <div class="marquee__viewport">
+      <ul class="marquee__track">
+        <li>Northline</li><li>Fjordwear</li><li>Polar Labs</li><li>Kvarts</li><li>Midnight Sun</li>
+        <li aria-hidden="true">Northline</li><li aria-hidden="true">Fjordwear</li><li aria-hidden="true">Polar Labs</li><li aria-hidden="true">Kvarts</li><li aria-hidden="true">Midnight Sun</li>
+      </ul>
+    </div>
+    <button class="btn marquee__toggle" type="button">Pause</button>
+  </section>
+
+  <section class="hscroll" id="work" aria-labelledby="work-title" style="--panels: 4">
+    <div class="hscroll__sticky">
+      <h2 class="hscroll__title" id="work-title">Selected work</h2>
+      <ol class="hscroll__track">
+        <li class="hscroll__panel"><article style="--bg: #2448ff"><h3>Teamwear drop</h3><p>Pinned horizontal story driven by scroll.</p><a href="#details">View project</a></article></li>
+        <li class="hscroll__panel"><article style="--bg: #0f8a5f"><h3>Studio site</h3><p>One signature moment, quiet everywhere else.</p><a href="#details">View project</a></article></li>
+        <li class="hscroll__panel"><article style="--bg: #b4235a"><h3>Launch film</h3><p>Video scrubbed against the timeline.</p><a href="#details">View project</a></article></li>
+        <li class="hscroll__panel"><article style="--bg: #1c1e26"><h3>Brand system</h3><p>Tokens first, motion last.</p><a href="#details">View project</a></article></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="details" aria-labelledby="detail-title">
+    <figure class="media"><div class="media__img" role="img" aria-label="Abstract shapes on a blue field"></div></figure>
+    <h2 id="detail-title">Details that arrive once</h2>
+    <ul class="cards">
+      <li class="card"><h3>Scroll-linked</h3><p>Progress maps to position, so it reverses when you scroll back.</p></li>
+      <li class="card"><h3>Pointer-linked</h3><p>The cursor ring and the magnetic button follow input, nothing autoplays.</p></li>
+      <li class="card"><h3>State-linked</h3><p>Popovers and layout changes animate what changed, then stop.</p></li>
+    </ul>
+    <div class="row">
+      <button class="btn" type="button" popovertarget="how">How it works</button>
+      <button class="btn" type="button" id="layout-toggle">Switch to list</button>
+    </div>
+    <div id="how" popover class="pop">
+      <h3>How it works</h3>
+      <p>Entry and exit run on CSS transitions. <code>@starting-style</code> gives the first frame, <code>allow-discrete</code> keeps the element in the top layer until the exit finishes.</p>
+      <button class="btn" type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <ul class="tiles" data-layout="grid">
+      <li style="--vt: tile-1">Brief</li><li style="--vt: tile-2">Tokens</li><li style="--vt: tile-3">Layout</li>
+      <li style="--vt: tile-4">Motion</li><li style="--vt: tile-5">QA</li><li style="--vt: tile-6">Ship</li>
+    </ul>
+  </section>
+</main>
+<footer>Demo for the css-motion skill. View source: every pattern is commented.</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+  // Split text into words. Screen readers get the sentence once, from the sr-only copy.
+  for (const el of document.querySelectorAll('[data-split]')) {
+    const text = el.textContent.trim().replace(/\s+/g, ' ');
+    const sr = Object.assign(document.createElement('span'), { className: 'sr-only', textContent: text });
+    const visual = document.createElement('span');
+    visual.setAttribute('aria-hidden', 'true');
+    text.split(' ').forEach((word, i) => {
+      const outer = Object.assign(document.createElement('span'), { className: 'word' });
+      const inner = Object.assign(document.createElement('span'), { className: 'word__inner', textContent: word });
+      inner.style.setProperty('--i', i);
+      outer.append(inner);
+      visual.append(outer, ' ');
+    });
+    el.replaceChildren(sr, visual);
+    el.classList.add('is-split');
+  }
+
+  // Cursor ring: lerp toward the pointer, rAF only while it is still moving.
+  const cursor = document.querySelector('.cursor');
+  if (cursor && finePointer.matches) {
+    let x = -100, y = -100, tx = x, ty = y, frame = 0;
+    const tick = () => {
+      const k = reduce.matches ? 1 : 0.22;
+      x += (tx - x) * k;
+      y += (ty - y) * k;
+      cursor.style.setProperty('--x', `${x}px`);
+      cursor.style.setProperty('--y', `${y}px`);
+      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.1 ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener('pointermove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      cursor.classList.add('is-active');
+      if (!frame) frame = requestAnimationFrame(tick);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('is-active'));
+    document.addEventListener('pointerover', (e) => {
+      cursor.style.setProperty('--s', e.target.closest('a, button, [data-cursor]') ? '1.8' : '1');
+    });
+  }
+
+  // Magnetic button: follows the pointer inside its own box, springs back on leave.
+  if (finePointer.matches) {
+    for (const el of document.querySelectorAll('[data-magnetic]')) {
+      el.addEventListener('pointermove', (e) => {
+        if (reduce.matches) return;
+        const r = el.getBoundingClientRect();
+        el.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.3}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.translate = ''; });
+    }
+  }
+
+  // Marquee pause button.
+  const marquee = document.querySelector('.marquee');
+  marquee?.querySelector('.marquee__toggle')?.addEventListener('click', (e) => {
+    const paused = marquee.toggleAttribute('data-paused');
+    e.currentTarget.textContent = paused ? 'Play' : 'Pause';
+  });
+
+  // Pinned horizontal section: JS fallback where scroll-driven animations are missing,
+  // and keyboard support everywhere (focus moves the page to the panel that holds focus).
+  const hs = document.querySelector('.hscroll');
+  if (hs) {
+    const track = hs.querySelector('.hscroll__track');
+    const stage = hs.querySelector('.hscroll__sticky');
+    const progress = () => {
+      const total = hs.offsetHeight - innerHeight;
+      return total > 0 ? Math.min(1, Math.max(0, -hs.getBoundingClientRect().top / total)) : 0;
+    };
+    if (!CSS.supports('animation-timeline: view()')) {
+      let queued = false;
+      const update = () => {
+        queued = false;
+        if (reduce.matches) { track.style.translate = ''; return; }
+        track.style.translate = `${-progress() * (track.scrollWidth - stage.clientWidth)}px 0`;
+      };
+      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update);
+      reduce.addEventListener('change', update);
+      update();
+    }
+    track.addEventListener('focusin', (e) => {
+      if (reduce.matches) return;
+      const panels = [...track.children];
+      const index = panels.findIndex((panel) => panel.contains(e.target));
+      if (index < 0 || panels.length < 2) return;
+      const total = hs.offsetHeight - innerHeight;
+      const top = hs.getBoundingClientRect().top + scrollY + (index / (panels.length - 1)) * total;
+      scrollTo({ top, behavior: 'instant' });
+    });
+  }
+
+  // View transition between grid and list.
+  const toggle = document.querySelector('#layout-toggle');
+  const tiles = document.querySelector('.tiles');
+  toggle?.addEventListener('click', () => {
+    const apply = () => {
+      const toList = tiles.dataset.layout === 'grid';
+      tiles.dataset.layout = toList ? 'list' : 'grid';
+      toggle.textContent = toList ? 'Switch to grid' : 'Switch to list';
+    };
+    if (!document.startViewTransition || reduce.matches) return apply();
+    document.startViewTransition(apply);
+  });
+})();
+</script>
+</body>
+</html>

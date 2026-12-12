@@ -1,0 +1,372 @@
+{
+  "sources": {
+    "anthropic": {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    "openai": {
+      "repo": "openai/skills",
+      "ref": "main",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431"
+    },
+    "playwright": {
+      "repo": "microsoft/playwright",
+      "ref": "main",
+      "commit": "dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a"
+    },
+    "webflow": {
+      "repo": "webflow/webflow-skills",
+      "ref": "main",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084"
+    }
+  },
+  "skills": {
+    "ux-css-webflow/accessibility-audit": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/accessibility-audit",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "e490a1519b0b54a02060fccf3abddcba452a00d0553ac269ad5d1665e1e37241",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/asset-audit": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/asset-audit",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "fc948550c1e3ed693e03af8b469a1b09eb758fc1f0dacf2884de81d452b2ab11",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/code-component-command": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/code-component-command",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "c4b3a7cc3e00542b66ce731d0585ac623a5946c1db59b07b7300902035f245e9",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/component-audit": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/component-audit",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "d453f71a25df7f7b30cde41122e464dfe9afe80e3adc35b50bc59444937c7f05",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/component-scaffold": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/component-scaffold",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "fa0b80f35df4747fb29d6524286eab7e7590e48dfa63a12b6292c58b740b429e",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/convert-component": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/convert-component",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "47f2b74e607945cf6bcfb80046dbcc0c1b618db3ab3dfe5c8ae8a462c3b1a1e2",
+      "files": 4,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/custom-code-management": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/custom-code-management",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "b89267537c458976df8b6cbc62def37955ed6beec9260c70b296a510995d2a24",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/deploy-guide": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/deploy-guide",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "68f749ba6c2d9a4622016a892138b3401b6255e5a9c44e7b2b2db7b185f79d36",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/designer-tools": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/designer-tools",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "d8a8d77f90cb060f7d551d5ca574b0449f7b65943f7cb25f836b75809185177a",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/devlink-command": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/devlink-command",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "8fce93de4d82639fc8e3476f406a42bb4c6f279cae0a339fac426040690b5109",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/figma-to-webflow": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/figma-to-webflow",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "18b9920f9389208cf46db862e90a443d285940c9d31c6c3876ca747dea2c2aa3",
+      "files": 7,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/flowkit-naming": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/flowkit-naming",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "f47432558c6e910f5b88464d84ce70646e78fcca7f0b9b0867a0ff55da4f633e",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/interactions": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/interactions",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "715fd9e8bd4fcb03606fe56d0c5cf5ce862005ad4773054932699ec0af43e751",
+      "files": 20,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/link-checker": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/link-checker",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "8884c017a5ee9c13d41389358aeca56615f862f0bb5e1f88bfe95ca9d358e418",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/local-dev-setup": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/local-dev-setup",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "6806c5bb54754eaff4080edbfb4986dc00b9e8c7a55a8876532ca7e0e11206cf",
+      "files": 4,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/pre-deploy-check": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/pre-deploy-check",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "693d6573fecfc3052d15ac3caf6ed4999cac53ba4219620649928a1197bcbb88",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/review-comments": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/review-comments",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "77f762386d10e9bd291dc8587bfc1167a691e3c1f72df54d979ffee836334741",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/safe-publish": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/safe-publish",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "da9e45bd4a9fb2cfa4bda154e14addecdf373379eed89c704fd571bcbfe69324",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/site-audit": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/site-audit",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "8f075850795785b3eaecc0f4452a0897fe56ef227f910cbf96ef33e25b6e871a",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/troubleshoot-deploy": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/troubleshoot-deploy",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "e8bb6f4ec020255b5b558d9114b81fa3f74103d7e480bbb5913651c001a048f2",
+      "files": 4,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css-webflow/webflow-cli-troubleshooter": {
+      "source": "webflow",
+      "path": "plugins/webflow-skills/skills/webflow-cli-troubleshooter",
+      "commit": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "license": "MIT",
+      "sha256": "10eb45c1a90b8a7e1a95ae96026cabf864c9d5b754c3bf1ef7755dff3f5178ec",
+      "files": 3,
+      "added": [
+        "LICENSE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css/frontend-design": {
+      "source": "anthropic",
+      "path": "skills/frontend-design",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0",
+      "sha256": "89a6e59de80320a32e8b4c597a329ef3c503f624a2e68874bb0475dfb66dbf4b",
+      "files": 3,
+      "added": [
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css/netlify-deploy": {
+      "source": "openai",
+      "path": "skills/.curated/netlify-deploy",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "license": "Apache-2.0",
+      "sha256": "3039807cbf977601c720b5a6376226f36aa40a27adf915f1f7181bbf941b6d84",
+      "files": 9,
+      "added": [
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css/playwright-cli": {
+      "source": "playwright",
+      "path": "packages/playwright-core/src/tools/skills/playwright-cli",
+      "commit": "dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a",
+      "license": "Apache-2.0",
+      "sha256": "4da24b9484a84d45a89c443f26c1edb6f6bb32f7403ee21a1ee40741e534ad76",
+      "files": 14,
+      "added": [
+        "LICENSE.txt",
+        "NOTICE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css/playwright-component-testing": {
+      "source": "playwright",
+      "path": "packages/playwright-core/src/tools/skills/playwright-component-testing",
+      "commit": "dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a",
+      "license": "Apache-2.0",
+      "sha256": "9d3be5bd486b78787b29bd4daefe9fad763c70c34dcbb0ebf16b16d738db7bdd",
+      "files": 13,
+      "added": [
+        "LICENSE.txt",
+        "NOTICE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css/playwright-trace": {
+      "source": "playwright",
+      "path": "packages/playwright-core/src/tools/skills/playwright-trace",
+      "commit": "dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a",
+      "license": "Apache-2.0",
+      "sha256": "1d4ebdb27e8743cfdda4a2c28ce6b5326e1a28c703a6b2e21d4fe2b19d8658cc",
+      "files": 4,
+      "added": [
+        "LICENSE.txt",
+        "NOTICE.txt",
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css/vercel-deploy": {
+      "source": "openai",
+      "path": "skills/.curated/vercel-deploy",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "license": "MIT",
+      "sha256": "5d851177796d67efc7fca995321cc33284c60b61e50375b83e1b726713b89529",
+      "files": 7,
+      "added": [
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css/web-artifacts-builder": {
+      "source": "anthropic",
+      "path": "skills/web-artifacts-builder",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0",
+      "sha256": "09271987cabca98fe5817508c6b2981ca8d5ae61b07ceb3ee544edfc420e92fd",
+      "files": 6,
+      "added": [
+        "UPSTREAM.md"
+      ]
+    },
+    "ux-css/webapp-testing": {
+      "source": "anthropic",
+      "path": "skills/webapp-testing",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0",
+      "sha256": "7dd9eedc497fbf8b5634a293190b11f93cf4b80f7cd6c1a775def12deadeebb9",
+      "files": 7,
+      "added": [
+        "UPSTREAM.md"
+      ]
+    }
+  }
+}

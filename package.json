@@ -1,0 +1,21 @@
+{
+  "name": "ux-css-skillpack",
+  "version": "1.0.0",
+  "description": "Curated agent skills for UX, CSS motion, visual QA, Playwright testing, Webflow and Figma workflows.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:SoulProjectsHQ/MySkillPackForUX-CSS",
+  "bin": {
+    "ux-css-skillpack": "scripts/install.mjs"
+  },
+  "scripts": {
+    "install-skills": "node scripts/install.mjs",
+    "sync": "node scripts/sync.mjs",
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
